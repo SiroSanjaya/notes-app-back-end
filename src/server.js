@@ -1,10 +1,14 @@
 const Hapi = require('@hapi/hapi');
 const routes = require('./routes');
 
-const init = async() => {
+const init = async () => {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const port = Number(process.env.PORT) || (isProduction ? 80 : 5000);
+    const host = process.env.HOST || (isProduction ? '0.0.0.0' : 'localhost');
+
     const server = Hapi.server({
-        port: process.env.NODE_ENV !== 'production' ? 5000 : 80, // Port dapat disesuaikan
-        host: process.env.NODE_ENV !== 'production' ? 'localhost' : '0.0.0.0',
+        port,
+        host,
         routes: {
             cors: {
                 origin: ['*'], // Mengizinkan CORS dari semua asal
