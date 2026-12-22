@@ -18,6 +18,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-      - run: npm ci
+      - run: npm install --legacy-peer-deps --no-audit --no-fund
       - run: npm run lint
       - run: node --check src/server.js
